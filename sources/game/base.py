@@ -69,6 +69,7 @@ class GameObjectView(ABC):
         self._ids.clear()
 
     def lift_widgets(self) -> None:
+        # TODO: Do not rely on self._widgets order for z-index.
         for widget in self._widgets.values():
             widget.lift()
 

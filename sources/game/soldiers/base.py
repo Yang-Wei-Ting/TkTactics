@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 class SoldierModel(GameObjectModel):
 
     attack = 30.0
-    attack_multipliers: dict[str, float] = {}
+    attack_multipliers: dict[str, float] = {}  ####
     attack_range = 1
 
     defense = 0.15
