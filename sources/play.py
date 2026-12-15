@@ -21,7 +21,7 @@ from game.utilities import get_pixels
 
 class Program:
 
-    def __init__(self) -> None:
+    def start(self) -> None:
         self._window = tk.Tk()
         self._detect_environment()
         self._check_requirements()
@@ -42,8 +42,7 @@ class Program:
 
         self._create_side_panel()
         self._create_landscape()
-        self._create_initial_buildings()
-        self._create_initial_blue_soldiers()
+        self._create_initial_units()
 
         self._window.mainloop()
 
@@ -103,6 +102,10 @@ class Program:
                 else:
                     GameState.cost_by_coordinate[(x, y)] = 1
 
+    def _create_initial_units(self) -> None:
+        self._create_initial_buildings()
+        self._create_initial_blue_soldiers()
+
     def _create_initial_buildings(self) -> None:
         x = Dimension.HORIZONTAL_FIELD_TILE_COUNT // 2
         y = Dimension.VERTICAL_TILE_COUNT // 2
@@ -126,3 +129,4 @@ class Program:
 
 if __name__ == "__main__":
     program = Program()
+    program.start()
