@@ -46,6 +46,64 @@ class Program:
 
         self._window.mainloop()
 
+    def restart(self, create_initial_units: bool = True, regenerate_landscape: bool = False) -> None:
+        # Transient
+        if GameState.highlights["attack_range"] is not None:
+            raise RuntimeError
+        if GameState.highlights["movement"] != set():
+            raise RuntimeError
+
+        # Outcome
+        if obj := GameState.controls["display_outcome"]:
+            obj.handle_click_event()
+        assert GameState.controls["display_outcome"] is None
+
+        # Selected
+        for obj in GameState.selected_game_objects[::-1]:
+            obj.handle_click_event()
+        assert GameState.selected_game_objects == []
+        assert GameState.recruitments["barrack"] == set()
+        assert GameState.highlights["placement"] == set()
+
+        # Pressed
+        if GameState.selected_unit:
+            GameState.selected_unit = None
+        GameState.displays["stat"].refresh()
+
+        # Soldiers and buildings
+        for objs in (
+            *GameState.buildings.values(),
+            *GameState.soldiers.values(),
+        ):
+            for obj in set(objs):
+                obj.destroy()
+            assert objs == set()
+        assert GameState.blue_unit_by_coordinate == {}
+        assert GameState.red_unit_by_coordinate == {}
+
+        # Landscape
+        if regenerate_landscape:
+            GameState.cost_by_coordinate.clear()
+            for image_id in GameState.image_id_by_coordinate.values():
+                self._canvas.delete(image_id)
+            GameState.image_id_by_coordinate.clear()
+
+            self._create_landscape()
+
+        # Side panel
+        GameState.wave = 0
+        GameState.displays["day"].model.day = 1
+        GameState.displays["day"].refresh()
+        GameState.displays["coin"].model.coin = 10
+        GameState.displays["coin"].refresh()
+        GameState.controls["end_turn"].destroy()
+        assert GameState.controls["end_turn"] is None
+        self._create_controls()
+
+        # Initial units
+        if create_initial_units:
+            self._create_initial_units()
+
     def _detect_environment(self) -> None:
         Environment.screen_height = self._window.winfo_screenheight()
         Environment.screen_width = self._window.winfo_screenwidth()
