@@ -132,6 +132,8 @@ class EndTurnControl(GameObject):
             GameState.displays["day"].refresh()
             GameState.displays["coin"].model.coin += 8 + (GameState.wave * 2)
             GameState.displays["coin"].refresh()
+            for recruitment in GameState.recruitments["barrack"]:
+                recruitment.refresh()
             for soldier in GameState.soldiers["blue"]:
                 soldier.restore_health_by(10.0)
             yield
