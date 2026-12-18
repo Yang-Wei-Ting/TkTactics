@@ -44,6 +44,9 @@ class Program:
         self._create_landscape()
         self._create_initial_units()
 
+        self.b = tk.Button(self._canvas, command=self.restart)
+        self._canvas.create_window(5, 5, window=self.b)
+
         self._window.mainloop()
 
     def restart(self, create_initial_units: bool = True, regenerate_landscape: bool = False) -> None:
