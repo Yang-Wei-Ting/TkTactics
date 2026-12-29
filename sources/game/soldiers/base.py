@@ -380,8 +380,10 @@ class Soldier(GameObject):
 
     def hunt(self) -> None:
         """
-        Identify the optimal hostile unit then move toward and potentially attack it.
+        Identify the optimal hostile unit, if any, then move toward and potentially attack it.
         """
+        if not self._hostile_unit_by_coordinate:
+            return
 
         class Action(IntEnum):
             MOVE_THEN_KILL = auto()
